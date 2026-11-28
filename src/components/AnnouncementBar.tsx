@@ -16,7 +16,7 @@ export default function AnnouncementBar() {
     },
     {
       icon: <Wrench className="w-4 h-4 text-amber-400 shrink-0" />,
-      text: 'Every Engine Includes Full Pre-Delivery Inspection (PDI) & Oil Fill',
+      text: 'Every New Engine Includes Full Pre-Delivery Inspection (PDI) & Oil Fill',
     },
     {
       icon: <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />,

@@ -29,6 +29,10 @@ export default function Navbar({
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
   const navItems = [{ label: 'Home', view: 'home' }];
+  const conditionLinks = [
+    { label: 'New', slug: 'new' },
+    { label: 'Used', slug: 'used' }
+  ];
   const navItemsAfterShop = [
     { label: 'Guides', view: 'blog' },
     { label: 'About Us', view: 'about' },
@@ -127,7 +131,7 @@ export default function Navbar({
         </NavLink>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-8 text-sm font-medium">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-8 text-sm font-medium">
           {navItems.map((item) => {
             const isActive = currentView === item.view;
             return (
@@ -145,6 +149,18 @@ export default function Navbar({
               </NavLink>
             );
           })}
+
+          {conditionLinks.map((item) => (
+            <NavLink
+              key={item.slug}
+              view="shop-category"
+              params={{ slug: item.slug }}
+              id={`nav-${item.slug}`}
+              className="transition-colors py-2 border-b-2 border-transparent text-slate-300 hover:text-white hover:border-slate-400 cursor-pointer"
+            >
+              {item.label}
+            </NavLink>
+          ))}
 
           {/* Shop Motors dropdown — hover opens the panel, click navigates straight to the shop */}
           <div
@@ -321,6 +337,19 @@ export default function Navbar({
                 </NavLink>
               );
             })}
+
+            {conditionLinks.map((item) => (
+              <NavLink
+                key={item.slug}
+                view="shop-category"
+                params={{ slug: item.slug }}
+                id={`nav-mob-${item.slug}`}
+                onClick={closeMobileMenu}
+                className="block w-full text-left px-3 py-2.5 rounded-md text-sm font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition"
+              >
+                {item.label} Outboards
+              </NavLink>
+            ))}
 
             {/* Shop Motors accordion */}
             <div>

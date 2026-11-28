@@ -37,7 +37,7 @@ export default function BrandsView({ brands, onNavigate }: BrandsViewProps) {
             Outboard Motor Brands UK
           </h1>
           <p className="text-slate-350 text-sm">
-            Browse new outboards from Yamaha, Mercury, Honda, Suzuki, Tohatsu and ePropulsion. Every engine is PDI checked and supplied with the UK manufacturer warranty.
+            Browse new and used outboards from Yamaha, Mercury, Honda, Suzuki and Tohatsu, plus new ePropulsion electric motors. Every new engine is PDI checked and supplied with the UK manufacturer warranty.
           </p>
         </div>
       </div>
@@ -101,7 +101,7 @@ export default function BrandsView({ brands, onNavigate }: BrandsViewProps) {
       <div className="mt-12 bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
         <ShieldCheck className="w-10 h-10 text-emerald-600 shrink-0" />
         <p className="text-sm text-slate-600">
-          Every brand listed is sold under an official UK manufacturer warranty. All engines pass our in-house
+          Every new engine is sold under an official UK manufacturer warranty. All new engines pass our in-house
           Pre-Delivery Inspection (PDI) before dispatch from our Cowes, Isle of Wight workshop.
         </p>
       </div>

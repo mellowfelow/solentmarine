@@ -286,7 +286,7 @@ export function AboutView({ onNavigate }: NavProp) {
         <Ship className="w-12 h-12 text-sky-800 mx-auto" />
         <h1 className="font-sans font-extrabold text-slate-900 text-3xl sm:text-4xl tracking-tight">About Solent Marine Outboards UK</h1>
         <p className="text-base text-slate-500 max-w-2xl mx-auto">
-          Solent Marine Outboards UK is a Cowes-based outboard motor dealer, supplying new Yamaha, Suzuki, Honda, Mercury and Tohatsu petrol engines and electric propulsion to boaters across the UK.
+          Solent Marine Outboards UK is a Cowes-based outboard motor dealer, supplying new and used Yamaha, Suzuki, Honda, Mercury and Tohatsu petrol engines and new electric propulsion to boaters across the UK.
         </p>
       </div>
 
@@ -306,7 +306,7 @@ export function AboutView({ onNavigate }: NavProp) {
       <section className="space-y-4" aria-labelledby="about-difference">
         <h2 id="about-difference" className="font-sans font-bold text-slate-900 text-xl">What makes us different</h2>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700">
-          <li className="bg-slate-50 border border-slate-200 rounded-xl p-4"><strong>Pre-Delivery Inspection on every engine.</strong> Each outboard is unboxed, checked and tank-tested before dispatch.</li>
+          <li className="bg-slate-50 border border-slate-200 rounded-xl p-4"><strong>Pre-Delivery Inspection on every new engine.</strong> Each new outboard is unboxed, checked and tank-tested before dispatch.</li>
           <li className="bg-slate-50 border border-slate-200 rounded-xl p-4"><strong>Authorised dealer warranties.</strong> New engines carry the UK manufacturer warranty, up to five years on many models.</li>
           <li className="bg-slate-50 border border-slate-200 rounded-xl p-4"><strong>A dedicated electric range.</strong> Outboards, pod drives, batteries and accessories from six electric brands.</li>
           <li className="bg-slate-50 border border-slate-200 rounded-xl p-4"><strong>Practical technical advice.</strong> Help with shaft length, power and rigging before you buy, by WhatsApp, phone or email.</li>

@@ -105,7 +105,7 @@ export const CHAT = {
 export const BRAND = {
   foundingYear: '2011',
   foundingLocation: 'Cowes, Isle of Wight, United Kingdom',
-  description: 'Solent Marine Outboards UK is a trusted British marine engine dealer and service center, supplying brand-new Yamaha, Suzuki, Honda, Mercury and Tohatsu petrol outboards alongside ePropulsion, Torqeedo, TEMO, Haswing, Minn Kota and Blade Electric electric propulsion, with nationwide UK delivery and certified PDI inspection.',
+  description: 'Solent Marine Outboards UK is a trusted British marine engine dealer and service center, supplying new and used Yamaha, Suzuki, Honda, Mercury and Tohatsu petrol outboards alongside new ePropulsion, Torqeedo, TEMO, Haswing, Minn Kota and Blade Electric electric propulsion, with nationwide UK delivery and certified PDI inspection on new engines.',
   milestones: [
     { year: '2011', event: 'Established at Cowes Yacht Haven servicing Solent yacht tenders and safety craft.' },
     { year: '2016', event: 'Appointed authorized main dealer for Yamaha Marine and Suzuki Outboards UK.' },
@@ -113,7 +113,7 @@ export const BRAND = {
     { year: '2024', event: 'Expanded dedicated E-Outboard electric marine propulsion division (Torqeedo & ePropulsion).' }
   ],
   differentiation: [
-    'Every engine undergoes full Pre-Delivery Inspection (PDI) with test tank run before dispatch',
+    'Every new engine undergoes full Pre-Delivery Inspection (PDI) with test tank run before dispatch',
     'Authorized official UK dealer warranties (up to 5 years manufacturer backed coverage on Yamaha, Suzuki, Honda, Mercury and Tohatsu)',
     'Dedicated electric propulsion range from ePropulsion, Torqeedo, TEMO, Haswing, Minn Kota and Blade Electric',
     'Specialist technical advice from certified RYA marine engineers and rigging technicians',
@@ -131,6 +131,18 @@ export const BRAND = {
 };
 
 export const CATEGORIES = [
+  {
+    slug: 'new',
+    name: 'New Outboards',
+    description: 'New petrol and electric outboards. New engines are Pre-Delivery Inspected and supplied with the UK manufacturer warranty.',
+    image: '/images/products/yamaha-f15cehs.webp'
+  },
+  {
+    slug: 'used',
+    name: 'Used Outboards',
+    description: 'Used four-stroke outboards from Yamaha, Suzuki, Honda, Tohatsu and Mercury, individually priced. Condition, running hours and service history confirmed before you order.',
+    image: '/images/products/yamaha-f15cehs.webp'
+  },
   {
     slug: 'portable',
     name: 'Portable Outboards (2.5HP - 6HP)',
@@ -160,12 +172,6 @@ export const CATEGORIES = [
     name: 'Genuine Oils, Rigging & Spares',
     description: 'Manufacturer-approved engine oils, batteries, chargers, service kits, propellers and rigging hardware to maintain your warranty.',
     image: '/images/placeholders/parts.svg'
-  },
-  {
-    slug: 'used',
-    name: 'Used Outboards',
-    description: 'Used four-stroke outboards from Yamaha, Suzuki, Honda, Tohatsu and Mercury, individually priced. Condition, running hours and service history confirmed before you order.',
-    image: '/images/products/yamaha-f15cehs.webp'
   }
 ];
 
@@ -182,7 +188,7 @@ export const BRANDS = [
   {
     slug: 'mercury',
     name: 'Mercury',
-    description: 'Mercury outboards from 3.5HP FourStroke portable engines through to the 400HP Verado V10 — official UK manufacturer warranty on every engine, PDI checked before dispatch.',
+    description: 'Mercury outboards from 3.5HP FourStroke portable engines through to the 400HP Verado V10 — official UK manufacturer warranty on every new engine, PDI checked before dispatch. Used Mercury engines are listed separately.',
   },
   {
     slug: 'honda',

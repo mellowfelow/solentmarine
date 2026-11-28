@@ -6,6 +6,7 @@ import { OUTBOARD_PRODUCTS } from '../../../data/products';
 import { CATEGORY_CONTENT, BRAND_CONTENT } from '../../../data/listingContent';
 import { getShopBreadcrumbSchema, getShopCollectionSchema, getListingFaqSchema } from '../../../lib/schema';
 import { fitDesc, fitTitle } from '../../../lib/seo';
+import { inCategory } from '../../../lib/categories';
 
 export function generateStaticParams() {
   return [...CATEGORIES.map((c) => ({ category: c.slug })), ...BRANDS.map((b) => ({ category: b.slug }))];
@@ -34,7 +35,7 @@ export default async function Page({ params }: { params: Promise<{ category: str
 
   if (category) {
     const content = CATEGORY_CONTENT[category.slug];
-    const count = OUTBOARD_PRODUCTS.filter((p) => p.category.includes(category.slug as any)).length;
+    const count = OUTBOARD_PRODUCTS.filter((p) => inCategory(p, category.slug)).length;
     const schema = [
       getShopBreadcrumbSchema(category),
       getShopCollectionSchema({ ...category, name: content.h1, description: content.metaDescription }, count),

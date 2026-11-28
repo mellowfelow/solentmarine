@@ -7,7 +7,7 @@ import { HOME_FAQS } from '../data/homeContent';
 export const metadata: Metadata = {
   title: 'Outboard Motors For Sale UK | Solent Marine Outboards',
   description:
-    'Outboard motors for sale from Yamaha, Suzuki, Honda, Mercury and Tohatsu, plus electric propulsion. PDI checked, UK-wide delivery from Cowes, Isle of Wight.',
+    'New and used outboard motors for sale from Yamaha, Suzuki, Honda, Mercury and Tohatsu, plus electric. UK-wide delivery from Cowes, Isle of Wight.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',

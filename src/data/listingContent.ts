@@ -18,13 +18,13 @@ export interface ListingContent {
   faqs: { q: string; a: string }[];
 }
 
-const DELIVERY = 'Orders over £500 ship free to the UK mainland, with a flat £25 charge below that. Every engine goes through our Pre-Delivery Inspection before dispatch.';
+const DELIVERY = 'Orders over £500 ship free to the UK mainland, with a flat £25 charge below that. Every new engine goes through our Pre-Delivery Inspection before dispatch.';
 
 export const SHOP_CONTENT: ListingContent = {
   h1: 'Outboard Engines for Sale: Full UK Stock Directory',
   metaTitle: 'Outboard Engines for Sale UK',
   metaDescription: 'Outboard engines for sale in the UK: Yamaha, Suzuki, Honda, Mercury, Tohatsu and electric from Torqeedo and ePropulsion. PDI checked, delivered nationwide.',
-  intro: 'Browse every outboard engine, boat motor, electric motor, oil and spare we stock. Filter by brand, power, shaft length and price, or jump straight to the right category below.',
+  intro: 'Browse every new and used outboard engine, boat motor, electric motor, oil and spare we stock. Filter by brand, power, shaft length and price, or jump straight to the right category below.',
   sections: [
     {
       h2: 'How to choose an outboard engine',
@@ -40,21 +40,45 @@ export const SHOP_CONTENT: ListingContent = {
       ]
     },
     {
-      h2: 'Every engine is new, inspected and warranted',
+      h2: 'New and used outboard engines',
       paragraphs: [
-        `All engines are supplied new with the UK manufacturer warranty and a Pre-Delivery Inspection: we unbox, check and tank-test each outboard before it leaves our Cowes base. ${DELIVERY}`,
+        `New engines are supplied with the UK manufacturer warranty and a Pre-Delivery Inspection: we unbox, check and tank-test each new outboard before it leaves our Cowes base. Used engines are listed individually and carry no new manufacturer warranty. ${DELIVERY}`,
         'Not sure what fits? Message us on WhatsApp or email with your boat make, transom height and intended use and we will recommend an engine before you order.'
       ]
     }
   ],
   faqs: [
-    { q: 'Do your outboard engines come with a warranty?', a: 'Yes. Every engine is supplied new with the UK manufacturer warranty, and we complete a Pre-Delivery Inspection with a test run before dispatch.' },
+    { q: 'Do your outboard engines come with a warranty?', a: 'New engines come with the UK manufacturer warranty, and we complete a Pre-Delivery Inspection with a test run before dispatch. Used engines are not covered by a new manufacturer warranty.' },
     { q: 'How do I pay?', a: 'We accept UK bank transfer (BACS or Faster Payments). Place your order online and we email payment details, then dispatch once payment clears.' },
     { q: 'What is the minimum order?', a: 'The minimum order is £150. Orders over £500 ship free to the UK mainland; below £500 a flat £25 delivery charge applies.' }
   ]
 };
 
 export const CATEGORY_CONTENT: Record<string, ListingContent> = {
+  new: {
+    h1: 'New Outboard Motors for Sale UK',
+    metaTitle: 'New Outboard Motors for Sale UK',
+    metaDescription: 'New outboard motors for sale in the UK from Yamaha, Suzuki, Honda, Mercury and Tohatsu, plus electric. UK manufacturer warranty and UK delivery.',
+    intro: 'New petrol and electric outboards, from small tender engines to high-power offshore models. Looking to spend less? See our used outboards.',
+    sections: [
+      {
+        h2: 'Buying a new outboard motor',
+        paragraphs: [
+          'Start with the maximum power on your boat\'s capacity plate, then match the shaft length to your transom height. New engines come with the UK manufacturer warranty.',
+          DELIVERY
+        ]
+      },
+      {
+        h2: 'New or used?',
+        paragraphs: ['A new engine gives you the UK manufacturer warranty and our Pre-Delivery Inspection. Our used outboards are individually priced single units without a new manufacturer warranty.']
+      }
+    ],
+    faqs: [
+      { q: 'Do new outboards come with a warranty?', a: 'Yes. New engines are supplied with the UK manufacturer warranty.' },
+      { q: 'Do you also sell used outboards?', a: 'Yes. Used engines are listed individually in our Used Outboards section, each with its own price.' },
+      { q: 'How much does delivery cost?', a: DELIVERY }
+    ]
+  },
   portable: {
     h1: 'Small Outboard Motors for Sale (2.5HP–6HP)',
     metaTitle: 'Small Outboard Motors for Sale (2.5-6HP)',
@@ -98,7 +122,7 @@ export const CATEGORY_CONTENT: Record<string, ListingContent> = {
     h1: '10HP–40HP Outboard Motors for Sale',
     metaTitle: '10-40HP Outboard Motors for Sale',
     metaDescription: 'Boat motors from 8HP to 40HP: 10HP, 15HP, 20HP, 25HP and 30HP outboard motors from Yamaha, Suzuki, Honda, Mercury and Tohatsu. PDI checked, UK delivery.',
-    intro: 'Mid-range four-stroke outboards from 8HP to 40HP for larger inflatables, small RIBs, fishing boats and day boats. Every engine is new, PDI checked and warrantied.',
+    intro: 'Mid-range four-stroke outboards from 8HP to 40HP for larger inflatables, small RIBs, fishing boats and day boats. Every engine in this range is new, PDI checked and warrantied.',
     sections: [
       {
         h2: 'Choosing between 10HP, 15HP, 20HP and 30HP',
@@ -120,7 +144,7 @@ export const CATEGORY_CONTENT: Record<string, ListingContent> = {
       },
       {
         h2: 'What is included',
-        paragraphs: [`Every engine is new with the UK manufacturer warranty and our Pre-Delivery Inspection. ${DELIVERY}`]
+        paragraphs: [`Every engine in this range is new with the UK manufacturer warranty and our Pre-Delivery Inspection. ${DELIVERY}`]
       }
     ],
     faqs: [
@@ -276,7 +300,7 @@ export const BRAND_CONTENT: Record<string, ListingContent> = {
     h1: 'Yamaha Outboards for Sale UK',
     metaTitle: 'Yamaha Outboards for Sale UK',
     metaDescription: 'Yamaha outboards for sale in the UK: F2.5 to F300 four-strokes, authorised Yamaha Marine dealer, PDI checked before dispatch with UK warranty. Buy online.',
-    intro: 'New Yamaha outboards from the 2.5HP tender engine to the 300HP offshore V6. We have supplied Yamaha engines as an authorised dealer since 2016, and every engine is PDI checked and covered by the UK manufacturer warranty.',
+    intro: 'New and used Yamaha outboards. The new range runs from the 2.5HP tender engine to the 300HP offshore V6. We have supplied Yamaha engines as an authorised dealer since 2016, and every new engine is PDI checked and covered by the UK manufacturer warranty. Used stock is listed individually.',
     sections: [
       {
         h2: 'Choosing your Yamaha outboard',
@@ -300,7 +324,7 @@ export const BRAND_CONTENT: Record<string, ListingContent> = {
     h1: 'Mercury Outboards for Sale UK',
     metaTitle: 'Mercury Outboards for Sale UK',
     metaDescription: 'Mercury outboards for sale in the UK: FourStroke 3.5HP to Verado 400HP outboard motors, plus Pro XS. PDI checked, UK manufacturer warranty, delivered nationwide.',
-    intro: 'New Mercury outboards for sale, from 3.5HP portable FourStroke engines to Pro XS performance units and Verado V10 flagships. Each Mercury outboard motor is new, PDI checked and covered by the UK manufacturer warranty.',
+    intro: 'New and used Mercury outboards for sale. The new range runs from 3.5HP portable FourStroke engines to Pro XS performance units and Verado V10 flagships. Each new Mercury outboard motor is PDI checked and covered by the UK manufacturer warranty. Used stock is listed individually.',
     sections: [
       {
         h2: 'The Mercury outboard range',
@@ -316,14 +340,14 @@ export const BRAND_CONTENT: Record<string, ListingContent> = {
     ],
     faqs: [
       { q: 'What is the difference between FourStroke, Pro XS and Verado?', a: 'FourStroke is the general-purpose range, Pro XS is the performance-tuned range, and Verado is the premium large-engine range for big offshore boats.' },
-      { q: 'Do Mercury outboards have a UK warranty?', a: 'Yes, they are supplied new with the UK manufacturer warranty.' }
+      { q: 'Do Mercury outboards have a UK warranty?', a: 'New Mercury engines are supplied with the UK manufacturer warranty. Used engines carry no new manufacturer warranty.' }
     ]
   },
   honda: {
     h1: 'Honda Outboards for Sale UK',
     metaTitle: 'Honda Outboards for Sale UK',
     metaDescription: 'Honda outboards for sale in the UK: BF2.3 to BF100 outboard engines, backed by the UK manufacturer warranty. PDI checked before dispatch with UK delivery.',
-    intro: 'New Honda outboards for sale, from the ultra-light BF2.3 to the BF100 outboard engines, known for smooth, dependable running. Supplied new, PDI checked and warrantied.',
+    intro: 'New and used Honda outboards for sale. The new range runs from the ultra-light BF2.3 to the BF100 outboard engines, known for smooth, dependable running. New engines are PDI checked and warrantied; used stock is listed individually.',
     sections: [
       {
         h2: 'Choosing a Honda outboard',
@@ -334,7 +358,7 @@ export const BRAND_CONTENT: Record<string, ListingContent> = {
       }
     ],
     faqs: [
-      { q: 'Do Honda outboards come with a warranty?', a: 'Yes. They are supplied new with the UK manufacturer warranty and our Pre-Delivery Inspection.' },
+      { q: 'Do Honda outboards come with a warranty?', a: 'New Honda engines are supplied with the UK manufacturer warranty and our Pre-Delivery Inspection. Used engines carry no new manufacturer warranty.' },
       { q: 'Which Honda is best for a tender?', a: 'The lightweight small-block engines are designed for dinghies and tenders; choose by boat weight and the capacity plate.' }
     ]
   },
@@ -342,7 +366,7 @@ export const BRAND_CONTENT: Record<string, ListingContent> = {
     h1: 'Suzuki Outboards for Sale UK',
     metaTitle: 'Suzuki Outboards for Sale UK',
     metaDescription: 'Suzuki outboards for sale in the UK: DF2.5 to DF350A four-strokes, authorised Suzuki dealer, PDI checked before dispatch with UK warranty. Buy online.',
-    intro: 'New Suzuki outboards from lightweight DF2.5 portables to the 350HP DF350A flagship. We have been an authorised Suzuki Outboards UK dealer since 2016; every engine is PDI checked and warrantied.',
+    intro: 'New and used Suzuki outboards. The new range runs from lightweight DF2.5 portables to the 350HP DF350A flagship. We have been an authorised Suzuki Outboards UK dealer since 2016; every new engine is PDI checked and warrantied. Used stock is listed individually.',
     sections: [
       {
         h2: 'Choosing your Suzuki outboard',
@@ -365,7 +389,7 @@ export const BRAND_CONTENT: Record<string, ListingContent> = {
     h1: 'Tohatsu Outboards for Sale UK',
     metaTitle: 'Tohatsu Outboards for Sale UK',
     metaDescription: 'Tohatsu outboards for sale in the UK: MFS3.5C to MFS115A four-stroke outboard motors, lightweight and practical. PDI checked, UK manufacturer warranty and delivery.',
-    intro: 'New Tohatsu outboards for sale, from the 3.5HP MFS3.5C to the 115HP MFS115A four-stroke, known for good power-to-weight. Every Tohatsu outboard is supplied new, PDI checked and warrantied.',
+    intro: 'New and used Tohatsu outboards for sale. The new range runs from the 3.5HP MFS3.5C to the 115HP MFS115A four-stroke, known for good power-to-weight. New engines are PDI checked and warrantied; used stock is listed individually.',
     sections: [
       {
         h2: 'Why choose a Tohatsu outboard',
@@ -376,7 +400,7 @@ export const BRAND_CONTENT: Record<string, ListingContent> = {
       }
     ],
     faqs: [
-      { q: 'Do Tohatsu outboards come with a warranty?', a: 'Yes. Every Tohatsu outboard is supplied new with the UK manufacturer warranty and a Pre-Delivery Inspection.' }
+      { q: 'Do Tohatsu outboards come with a warranty?', a: 'New Tohatsu outboards are supplied with the UK manufacturer warranty and a Pre-Delivery Inspection. Used engines carry no new manufacturer warranty.' }
     ]
   },
   epropulsion: {

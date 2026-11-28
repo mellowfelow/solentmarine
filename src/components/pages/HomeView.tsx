@@ -42,6 +42,7 @@ export default function HomeView({
   } | null>(null);
 
   const featuredProducts = products.filter(p => p.isFeatured).slice(0, 8);
+  const usedProducts = products.filter(p => p.condition === 'used');
 
   const heroSlides: HeroSlide[] = [
     {
@@ -130,7 +131,7 @@ export default function HomeView({
               for Sale in the UK
             </h1>
             <p className="text-base sm:text-lg text-slate-200 max-w-xl leading-relaxed">
-              New Yamaha, Suzuki, Honda, Mercury, Tohatsu and electric outboards from Cowes, Isle of Wight. Every engine is PDI checked and tested before it is packed and delivered across the UK, with the UK manufacturer warranty.
+              New and used outboards from Yamaha, Suzuki, Honda, Mercury and Tohatsu, plus new electric motors, delivered across the UK from Cowes, Isle of Wight. New engines are PDI checked with the UK manufacturer warranty; used engines are individually priced.
             </p>
             <div className="flex flex-wrap gap-4">
               <NavLink
@@ -155,6 +156,50 @@ export default function HomeView({
             </div>
           </div>
         </div>
+      </section>
+
+      {/* New and Used Section */}
+      <section aria-labelledby="home-new-used-heading" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <h2 id="home-new-used-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 text-center">New and Used Outboards</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {[
+            { slug: 'new', title: 'New Outboards', text: 'Petrol and electric engines. New engines are PDI checked and supplied with the UK manufacturer warranty.', cta: 'Shop new outboards' },
+            { slug: 'used', title: 'Used Outboards', text: 'Individually priced single units. Ask us about condition, running hours and service history. No new manufacturer warranty.', cta: 'Shop used outboards' }
+          ].map((c) => (
+            <NavLink
+              key={c.slug}
+              view="shop-category"
+              params={{ slug: c.slug }}
+              className="block bg-slate-900 hover:bg-slate-800 text-white rounded-2xl p-6 space-y-2 border border-slate-800 transition"
+            >
+              <span className="block text-xl font-extrabold">{c.title}</span>
+              <span className="block text-sm text-slate-300 leading-relaxed">{c.text}</span>
+              <span className="block text-sm font-bold text-sky-400">{c.cta} &rarr;</span>
+            </NavLink>
+          ))}
+        </div>
+        <div className="flex justify-between items-end gap-3 border-b border-slate-100 pb-3">
+          <h3 className="font-bold text-slate-900 text-lg">Used outboards in stock</h3>
+          <NavLink view="shop-category" params={{ slug: 'used' }} className="text-sm font-semibold text-sky-700 hover:text-sky-900">
+            See all used ({usedProducts.length}) &rarr;
+          </NavLink>
+        </div>
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {usedProducts.slice(0, 4).map((prod) => (
+            <li key={prod.id} className="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm hover:shadow-md transition">
+              <NavLink view="product-details" params={{ slug: prod.slug }} className="block space-y-1.5">
+                <img
+                  src={thumbUrl(prod.imageUrl)} width={480} height={480}
+                  alt={prod.name}
+                  className="w-full h-44 object-contain bg-white rounded-xl border border-slate-100"
+                  loading="lazy"
+                />
+                <span className="block font-bold text-slate-900 text-sm leading-snug">{prod.name}</span>
+                <span className="block text-base font-extrabold text-slate-900">£{prod.priceGbp.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Brand Grid Section */}

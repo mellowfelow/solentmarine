@@ -1,5 +1,6 @@
 import { SITE, CONTACT, SHOP, CATEGORIES, BRANDS, BRAND } from '../../config/site';
 import { OUTBOARD_PRODUCTS } from '../../data/products';
+import { inCategory } from '../../lib/categories';
 import { BLOG_POSTS } from '../../data/posts';
 import { gbp } from '../../lib/productCopy';
 
@@ -9,14 +10,14 @@ const ORIGIN = `https://${SITE.domain}`;
 
 export function GET() {
   const from = (slug: string) => {
-    const ps = OUTBOARD_PRODUCTS.filter((p) => p.category.includes(slug as any));
+    const ps = OUTBOARD_PRODUCTS.filter((p) => inCategory(p, slug));
     return ps.length ? gbp(Math.min(...ps.map((p) => p.priceGbp))) : '';
   };
   const best = OUTBOARD_PRODUCTS.filter((p) => p.badge || p.isFeatured).slice(0, 12);
 
   const body = `# ${SITE.name}
 
-> UK online outboard motor dealer based in Cowes, Isle of Wight. New Yamaha, Suzuki, Honda, Mercury and Tohatsu petrol outboards plus ePropulsion, Torqeedo, TEMO, Haswing, Minn Kota and Blade Electric propulsion, with Pre-Delivery Inspection on every engine and UK-wide delivery. ${OUTBOARD_PRODUCTS.length} products in stock.
+> UK online outboard motor dealer based in Cowes, Isle of Wight. New and used Yamaha, Suzuki, Honda, Mercury and Tohatsu petrol outboards plus new ePropulsion, Torqeedo, TEMO, Haswing, Minn Kota and Blade Electric propulsion, with Pre-Delivery Inspection on every new engine and UK-wide delivery. Used engines carry no new manufacturer warranty. ${OUTBOARD_PRODUCTS.length} products in stock.
 
 ## Business facts (cite these)
 - Brand: ${SITE.name}

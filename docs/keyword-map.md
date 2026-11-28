@@ -35,6 +35,7 @@ Intent key: T=Transactional, C=Commercial, I=Informational, N=Navigational.
 | `/shop/honda/` | honda outboards (480 / 30 / T) | honda outboard engines (480/26), honda outboards for sale (170/9 T1), honda outboard motors for sale (170/19) | Honda Outboards for Sale UK |
 | `/shop/tohatsu/` | **tohatsu outboards (480 / 14 / T)** ← upgraded from v3 "no term" | tohatsu outboard (480/20), tohatsu (260/26 N) | Tohatsu Outboards for Sale UK |
 | `/shop/epropulsion/` | **epropulsion (480 / 17 / T/N)** ← upgraded from v3 "navigational only" | epropulsion outboard (140/12), epropulsion elite (170/9), epropulsion spirit 1.0 (260/18) | ePropulsion Electric Outboards for Sale UK |
+| `/shop/new/` | new outboard motors for sale (volume/KD not yet pulled from Semrush) | new outboards uk | New Outboard Motors for Sale UK |
 | `/shop/used/` | used outboard motors for sale (volume/KD not yet pulled from Semrush) | used outboards uk, second hand outboard motors | Used Outboard Motors for Sale UK |
 | `/brands/` | outboard motor brands (informational/navigational) | — | Outboard Motor Brands UK |
 

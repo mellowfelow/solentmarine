@@ -9,6 +9,7 @@ import SearchAndFilters from '../SearchAndFilters';
 import { LayoutGrid, AlertCircle, ShoppingCart, ChevronRight, SlidersHorizontal, X, ChevronLeft, Minus, Plus } from 'lucide-react';
 import { CATEGORIES, BRANDS } from '../../config/site';
 import { thumbUrl } from '../../lib/seo';
+import { inCategory } from '../../lib/categories';
 import { SHOP_CONTENT, CATEGORY_CONTENT, BRAND_CONTENT } from '../../data/listingContent';
 import { gbp } from '../../lib/productCopy';
 import NavLink from '../NavLink';
@@ -40,7 +41,7 @@ export default function ShopView({
   // Scope the catalog to the category/brand route (if any) before facet filtering — this is what makes
   // /shop/[category]/ and /shop/[brand]/ real, distinct, crawlable pages rather than client-side filters.
   const scopedProducts = useMemo(() => {
-    if (activeCategory) return products.filter(p => p.category.includes(activeCategory.slug as any));
+    if (activeCategory) return products.filter(p => inCategory(p, activeCategory.slug));
     if (activeBrand) return products.filter(p => p.brand.toLowerCase() === activeBrand.name.toLowerCase());
     return products;
   }, [products, activeCategory, activeBrand]);

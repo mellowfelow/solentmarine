@@ -4,6 +4,7 @@
  */
 import { SITE, CONTACT, BRAND, CATEGORIES, BRANDS, SHOP, FAQ } from '../config/site';
 import { OUTBOARD_PRODUCTS } from '../data/products';
+import { inCategory } from './categories';
 import { BLOG_POSTS } from '../data/posts';
 import { getProductCopy, gbp } from './productCopy';
 
@@ -35,7 +36,8 @@ export function productMarkdown(slug: string): string | null {
 - **Price:** ${gbp(p.priceGbp)} including VAT
 - **Brand:** ${p.brand}
 - **Availability:** ${p.stockStatus}
-- **UK warranty:** ${p.specs.warrantyYears} years
+- **Condition:** ${p.condition === 'used' ? 'Used' : 'New'}
+- **UK warranty:** ${p.condition === 'used' ? 'No new manufacturer warranty' : `${p.specs.warrantyYears} years`}
 - **URL:** ${ORIGIN}/product/${p.slug}/
 
 ## About
@@ -54,7 +56,7 @@ export function listingMarkdown(slug: string): string | null {
   const brand = BRANDS.find((b) => b.slug === slug);
   if (!cat && !brand) return null;
   const items = cat
-    ? OUTBOARD_PRODUCTS.filter((p) => p.category.includes(cat.slug as any))
+    ? OUTBOARD_PRODUCTS.filter((p) => inCategory(p, cat.slug))
     : OUTBOARD_PRODUCTS.filter((p) => p.brand.toLowerCase() === brand!.name.toLowerCase());
   const name = cat ? cat.name : `${brand!.name} Outboards`;
   const desc = cat ? cat.description : brand!.description;
@@ -111,7 +113,7 @@ ${BLOG_POSTS.slice(0, 8).map((p) => `- [${p.title}](${ORIGIN}/blog/${p.slug}/)`)
 export function shopMarkdown(): string {
   return `# ${SITE.name} — Outboard Engines for Sale (Full UK Stock)
 
-${CATEGORIES.map((c) => `## [${c.name}](${ORIGIN}/shop/${c.slug}/)\n${OUTBOARD_PRODUCTS.filter((p) => p.category.includes(c.slug as any)).map((p) => `- [${p.name}](${ORIGIN}/product/${p.slug}/): ${gbp(p.priceGbp)}`).join('\n')}`).join('\n\n')}
+${CATEGORIES.map((c) => `## [${c.name}](${ORIGIN}/shop/${c.slug}/)\n${OUTBOARD_PRODUCTS.filter((p) => inCategory(p, c.slug)).map((p) => `- [${p.name}](${ORIGIN}/product/${p.slug}/): ${gbp(p.priceGbp)}`).join('\n')}`).join('\n\n')}
 `;
 }
 

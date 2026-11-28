@@ -1,12 +1,12 @@
 /** Homepage FAQs: rendered by HomeContent and emitted as FAQPage JSON-LD from app/page.tsx. */
 export const HOME_FAQS = [
   {
-    question: 'Where can I buy a new outboard motor in the UK?',
-    answer: 'You can buy new Yamaha, Suzuki, Honda, Mercury, Tohatsu and electric outboard motors online from Solent Marine Outboards UK in Cowes, Isle of Wight. Every engine is PDI checked, covered by the UK manufacturer warranty and delivered across the UK.'
+    question: 'Where can I buy a new or used outboard motor in the UK?',
+    answer: 'You can buy new and used Yamaha, Suzuki, Honda, Mercury and Tohatsu outboard motors, plus new electric motors, online from Solent Marine Outboards UK in Cowes, Isle of Wight, with UK delivery. New engines are PDI checked and covered by the UK manufacturer warranty. Used engines carry no new manufacturer warranty.'
   },
   {
     question: 'What does Pre-Delivery Inspection (PDI) include?',
-    answer: 'Every engine is unboxed, inspected and test-run in a tank before dispatch, then prepared and crated for safe delivery. Petrol engines ship without oil, so you add the correct oil before first use.'
+    answer: 'Every new engine is unboxed, inspected and test-run in a tank before dispatch, then prepared and crated for safe delivery. Petrol engines ship without oil, so you add the correct oil before first use.'
   },
   {
     question: 'How much does delivery cost?',

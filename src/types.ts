@@ -17,6 +17,7 @@ export type CategoryType =
   | 'electric'
   | 'trolling'
   | 'parts'
+  | 'new'
   | 'used';
 
 export interface Product {
