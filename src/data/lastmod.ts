@@ -25,17 +25,6 @@ export const LASTMOD_STATIC: Record<string, string> = {
   '/brands/': '2026-11-28',
   '/about/': '2026-11-28',
   '/product/mercury-8hp-fourstroke/': '2026-11-28',
-  '/product/used-yamaha-f5amhs/': '2026-11-28',
-  '/product/used-yamaha-f9-9jmhs/': '2026-11-28',
-  '/product/used-suzuki-df20as/': '2026-11-28',
-  '/product/used-mercury-25hp-efi/': '2026-11-28',
-  '/product/used-tohatsu-mfs3-5c/': '2026-11-28',
-  '/product/used-honda-bf5ak3/': '2026-11-28',
-  '/product/used-suzuki-df6a/': '2026-11-28',
-  '/product/used-honda-bf10-shu/': '2026-11-28',
-  '/product/used-tohatsu-mfs9-9e/': '2026-11-28',
-  '/product/used-tohatsu-mfs30c/': '2026-11-28',
-  '/product/used-mercury-40hp-fourstroke/': '2026-11-28',
 };
 
 export function lastmodFor(path: string): string {

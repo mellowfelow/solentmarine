@@ -42,7 +42,6 @@ export default function HomeView({
   } | null>(null);
 
   const featuredProducts = products.filter(p => p.isFeatured).slice(0, 8);
-  const usedProducts = products.filter(p => p.condition === 'used');
 
   const heroSlides: HeroSlide[] = [
     {
@@ -178,28 +177,6 @@ export default function HomeView({
             </NavLink>
           ))}
         </div>
-        <div className="flex justify-between items-end gap-3 border-b border-slate-100 pb-3">
-          <h3 className="font-bold text-slate-900 text-lg">Used outboards in stock</h3>
-          <NavLink view="shop-category" params={{ slug: 'used' }} className="text-sm font-semibold text-sky-700 hover:text-sky-900">
-            See all used ({usedProducts.length}) &rarr;
-          </NavLink>
-        </div>
-        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {usedProducts.slice(0, 4).map((prod) => (
-            <li key={prod.id} className="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm hover:shadow-md transition">
-              <NavLink view="product-details" params={{ slug: prod.slug }} className="block space-y-1.5">
-                <img
-                  src={thumbUrl(prod.imageUrl)} width={480} height={480}
-                  alt={prod.name}
-                  className="w-full h-44 object-contain bg-white rounded-xl border border-slate-100"
-                  loading="lazy"
-                />
-                <span className="block font-bold text-slate-900 text-sm leading-snug">{prod.name}</span>
-                <span className="block text-base font-extrabold text-slate-900">£{prod.priceGbp.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-              </NavLink>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* Brand Grid Section */}
